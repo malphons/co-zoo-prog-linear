@@ -1,0 +1,22 @@
+{
+    "schema_version": "1.0",
+    "repo_id": "co-zoo-prog-linear",
+    "group": "programs",
+    "category": "linear-prog",
+    "label": "Linear Programming",
+    "color_accent": "#f0883e",
+    "items": [{
+        "id": "linear-prog",
+        "name": "Linear Programming & Polyhedral Corners",
+        "short_description": "Optimizing a linear objective over a polyhedron. Solutions always occur at extreme points (vertices) of the feasible region.",
+        "group": "programs",
+        "category": "linear-prog",
+        "tags": ["linear-programming", "simplex", "polytope", "vertex"],
+        "year_introduced": 1947,
+        "key_paper": "Dantzig",
+        "complexity": "intermediate",
+        "color_accent": "#f0883e",
+        "use_cases": ["Resource allocation", "Network flow", "Constraint satisfaction"],
+        "related_items": ["quadratic-prog", "duality-kkt"]
+    }]
+}

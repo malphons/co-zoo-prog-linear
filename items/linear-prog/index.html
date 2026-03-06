@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linear Programming &amp; Polyhedral Corners -- ConvOpt Zoo</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"><script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script><script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script><script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script><link rel="stylesheet" href="../../css/item.css"></head><body><div class="item-page"><nav class="item-nav"><a href="https://malphons.github.io/app_co_zoo/" class="item-nav__back"><svg viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M7.78 12.53a.75.75 0 01-1.06 0L3.22 9.03a.75.75 0 010-1.06l3.5-3.5a.75.75 0 111.06 1.06L5.56 7.75H12.5a.75.75 0 010 1.5H5.56l2.22 2.22a.75.75 0 010 1.06z"/></svg> Back to Zoo </a><span style="font-size:.75rem;color:var(--text-muted,#6e7681)">D5 &middot; Programs</span></nav><header class="item-hero"><h1 class="item-hero__title">Linear Programming &amp; Polyhedral Corners</h1><div class="item-hero__meta"><span class="item-hero__badge" style="background:rgba(240,136,62,.15);color:#f0883e">Programs</span> <span class="item-hero__badge" style="background:rgba(240,136,62,.1);color:#f0883e">Linear Prog</span> <span class="item-hero__badge" style="background:rgba(63,185,80,.12);color:#3fb950">Intermediate</span> <span class="item-hero__year">Est. 1947 &middot; Dantzig</span></div><p class="item-hero__desc">Optimizing a <strong style="color:var(--text-primary,#e6edf3)">linear objective</strong> over a polyhedron. Solutions always occur at <strong style="color:var(--text-primary,#e6edf3)">extreme points</strong> (vertices) of the feasible region. Drag the objective vector to see which vertex becomes optimal.</p></header><section class="item-diagram" style="min-height:580px"><div class="item-diagram__controls"><button class="item-diagram__btn item-diagram__btn--active" id="btn-show-constraints">Show Constraints</button> <button class="item-diagram__btn" id="btn-reset-view">Reset View</button></div><div id="diagram-container" style="width:100%"></div><div id="diagram-status" style="display:flex;align-items:center;gap:16px;margin-top:12px;padding:8px 12px;background:var(--bg-primary,#0d1117);border-radius:6px;border:1px solid var(--border-default,#30363d);font-size:.82rem;flex-wrap:wrap"><span style="color:var(--text-muted,#6e7681)">Objective:</span> <span id="status-objective" style="color:#f0883e;font-weight:600;font-family:monospace">c = (1.00, 1.00)</span> <span style="color:var(--text-muted,#6e7681)">Optimal vertex:</span> <span id="status-vertex" style="color:var(--text-primary,#e6edf3);font-family:monospace">(3.00, 5.00)</span> <span style="color:var(--text-muted,#6e7681)">Value:</span> <span id="status-value" style="color:#3fb950;font-weight:600;font-family:monospace">8.00</span> <span id="status-degen" style="color:#e3b341;font-size:.75rem;margin-left:auto;display:none">Edge optimal (degenerate)</span> <span id="status-hint" style="color:var(--text-muted,#6e7681);margin-left:auto;font-size:.75rem">Drag the orange arrow tip to rotate c</span></div></section><div class="item-tabs"><button class="item-tab-btn item-tab-btn--active" data-tab="overview">Overview</button> <button class="item-tab-btn" data-tab="how">How It Works</button> <button class="item-tab-btn" data-tab="math">Math</button> <button class="item-tab-btn" data-tab="code">Code</button> <button class="item-tab-btn" data-tab="refs">References</button></div><div class="item-tab-content item-tab-content--active" id="tab-overview"><div class="item-section"><h2>What is Linear Programming?</h2><p>A <strong>linear program (LP)</strong> is the simplest convex optimization problem: minimize (or maximize) a linear objective function $c^\top x$ subject to linear inequality constraints $Ax \leq b$. The feasible region is a <strong>polyhedron</strong> -- the intersection of finitely many halfspaces.</p><p>Despite its simplicity, LP is extraordinarily powerful. It appears in resource allocation, network flow, scheduling, economics, and as a building block inside more complex optimization algorithms. The simplex method, introduced by George Dantzig in 1947, revolutionized operations research and remains one of the most important algorithms in scientific computing.</p></div><div class="item-section"><h2>The Fundamental Theorem of LP</h2><p>If a linear program has an optimal solution, then at least one optimal solution occurs at a <strong>vertex (extreme point)</strong> of the feasible polyhedron. This is because a linear function has no curvature -- it cannot have an interior minimum on a convex set. Pushing along the objective direction always improves the value until we hit a boundary face, and continuing along that face leads to a vertex.</p><p>In the interactive diagram above, the orange arrow represents the objective direction $c$. As you rotate it, you can see which vertex of the polytope is farthest in that direction -- that vertex is the LP optimum for $\max\, c^\top x$.</p></div><div class="item-section"><h2>When to Use</h2><ul><li><strong>Resource allocation</strong> -- Determine optimal distribution of limited resources across competing activities.</li><li><strong>Network flow</strong> -- Find maximum flow or minimum cost flow through a directed graph.</li><li><strong>Constraint satisfaction</strong> -- Check feasibility of linear inequality systems (Phase I simplex).</li><li><strong>Relaxation</strong> -- LP relaxations provide bounds in integer programming and combinatorial optimization.</li></ul></div><div class="item-section"><h2>Advantages &amp; Limitations</h2><div class="item-proscons"><div class="item-pros"><h4>Advantages</h4><ul><li>Polynomial-time solvable (ellipsoid, interior-point)</li><li>Simplex method extremely fast in practice</li><li>Rich duality theory (strong duality holds)</li><li>Mature, battle-tested solvers available</li><li>Sparse structure exploitable for large instances</li></ul></div><div class="item-cons"><h4>Limitations</h4><ul><li>Objective must be linear (no curvature)</li><li>Constraints must be linear (no quadratics, cones)</li><li>Degeneracy can cause cycling in simplex</li><li>Integer requirements need branch-and-bound</li><li>Cannot model risk or uncertainty directly</li></ul></div></div></div></div><div class="item-tab-content" id="tab-how"><div class="item-section"><h2>Geometric Intuition: Sliding a Ruler</h2><p>Imagine placing a straight ruler (representing a level set $c^\top x = \text{const}$) perpendicular to the objective direction $c$. Slide the ruler in the direction of $c$ until it just touches the feasible polytope. The last point(s) of contact is the optimal solution. Because both the ruler and the polytope boundary are flat, this contact always occurs at a vertex -- or along an entire edge if the ruler happens to be parallel to that edge (the degenerate case).</p><p>In the diagram above, the dashed lines are iso-objective lines (the "ruler positions"). They sweep across the polytope as $c$ rotates. The highlighted vertex is where the last ruler touches.</p></div><div class="item-section"><h2>The Simplex Method</h2><p>The simplex method exploits the vertex optimality property. Starting from any vertex of the polytope, it moves along edges to neighboring vertices, always improving the objective value. Since there are finitely many vertices and the objective improves at each step, the method terminates at the optimum (with anti-cycling rules to handle degeneracy).</p><p>At each vertex, the simplex method checks the <strong>reduced costs</strong> -- the rate of change of the objective along each edge. If all reduced costs are non-negative (for minimization), the current vertex is optimal. Otherwise, the method pivots along the edge with the most negative reduced cost.</p></div><div class="item-section"><h2>Degeneracy</h2><p>When the objective vector $c$ is parallel to an edge of the polytope, the entire edge achieves the same objective value. This is called <strong>degeneracy</strong>. Every point on that edge is optimal, including both endpoints. In the diagram, rotate $c$ until you see the edge highlighted in gold -- that is the degenerate case.</p><p>Degeneracy can also occur when more than $n$ constraints are active at a vertex (in $n$ dimensions). This causes the simplex method to potentially cycle through vertices without improving the objective. Bland's rule or lexicographic pivoting prevents cycling.</p></div><div class="item-section"><h2>Active Constraints</h2><p>At any vertex of the polyhedron, exactly $n$ linearly independent constraints are satisfied with equality (are <strong>active</strong> or <strong>tight</strong>). These constraints determine the vertex: the vertex is the unique intersection point of those $n$ hyperplanes. In the 2D diagram, each vertex is the intersection of exactly 2 constraint lines, highlighted in the accent color.</p></div></div><div class="item-tab-content" id="tab-math"><div class="item-section"><h2>Standard Form</h2><div class="item-math"><div class="item-math__label">Linear Program (inequality form)</div>$$\min_{x \in \mathbb{R}^n} \; c^\top x \quad \text{subject to} \quad Ax \leq b$$<p style="margin-top:8px">where $c \in \mathbb{R}^n$ is the cost vector, $A \in \mathbb{R}^{m \times n}$, $b \in \mathbb{R}^m$.</p></div><div class="item-math"><div class="item-math__label">Equivalent standard form</div>$$\min_{x} \; c^\top x \quad \text{s.t.} \quad Ax = b, \;\; x \geq 0$$<p style="margin-top:8px">Any LP can be converted to this form by introducing slack variables.</p></div></div><div class="item-section"><h2>Fundamental Theorem of Linear Programming</h2><div class="item-math"><div class="item-math__label">Theorem</div><p>If the LP $\min\{c^\top x : Ax \leq b\}$ has an optimal solution and the feasible region is a polytope, then there exists an optimal solution at a vertex (extreme point) of the feasible polyhedron.</p></div><p><strong>Proof sketch:</strong> Suppose $x^*$ is optimal but not a vertex. Then $x^*$ lies in the relative interior of some face $F$. Since $c^\top x$ is constant on $F$ (otherwise we could improve), all vertices of $F$ are also optimal. At least one such vertex exists because $F$ is a polytope.</p></div><div class="item-section"><h2>Active Constraints &amp; Vertex Characterization</h2><div class="item-math"><div class="item-math__label">Active set at vertex</div><p>A point $x^*$ is a vertex of $\{x : Ax \leq b\}$ if and only if the active constraints at $x^*$ span $\mathbb{R}^n$:</p>$$\mathcal{A}(x^*) = \{i : a_i^\top x^* = b_i\}, \quad \text{rank}(A_{\mathcal{A}}) = n$$</div></div><div class="item-section"><h2>LP Duality</h2><div class="item-math"><div class="item-math__label">Primal-Dual pair</div><p><strong>Primal:</strong> $\;\min\, c^\top x \;\;\text{s.t.}\;\; Ax \leq b$</p><p style="margin-top:6px"><strong>Dual:</strong> $\;\max\, b^\top y \;\;\text{s.t.}\;\; A^\top y = c, \;\; y \geq 0$</p><p style="margin-top:10px"><strong>Strong duality:</strong> If the primal has an optimal solution, so does the dual, and their optimal values are equal: $c^\top x^* = b^\top y^*$.</p></div></div><div class="item-section"><h2>Complementary Slackness</h2><div class="item-math"><div class="item-math__label">Optimality condition</div>$$y_i^* (a_i^\top x^* - b_i) = 0 \quad \forall\, i = 1, \ldots, m$$<p style="margin-top:8px">Either the $i$-th constraint is active ($a_i^\top x^* = b_i$), or its dual variable is zero ($y_i^* = 0$), or both.</p></div></div></div><div class="item-tab-content" id="tab-code"><div class="item-section"><h2>LP Vertex Solver -- JavaScript</h2><div class="item-code"><div class="item-code__label">JavaScript</div><pre>/**
+ * Solve a 2D LP by vertex enumeration.
+ * Maximize c^T x over a polytope defined by its vertices.
+ *
+ * @param {Array} c     - Objective [c1, c2]
+ * @param {Array} verts - Vertices [[x,y], ...]
+ * @returns {Object} { vertex, index, value }
+ */
+function solveLP2D(c, verts) {
+    var bestIdx = 0;
+    var bestVal = c[0] * verts[0][0] + c[1] * verts[0][1];
+    for (var i = 1; i &lt; verts.length; i++) {
+        var val = c[0] * verts[i][0] + c[1] * verts[i][1];
+        if (val &gt; bestVal) {
+            bestVal = val;
+            bestIdx = i;
+        }
+    }
+    return { vertex: verts[bestIdx], index: bestIdx, value: bestVal };
+}
+
+/**
+ * Enumerate vertices of a 2D polyhedron Ax &lt;= b.
+ * Intersect all pairs of constraint lines, keep feasible points.
+ */
+function computeVertices(constraints) {
+    var verts = [], n = constraints.length;
+    for (var i = 0; i &lt; n; i++) {
+        for (var j = i + 1; j &lt; n; j++) {
+            var a1 = constraints[i].a[0], a2 = constraints[i].a[1];
+            var b1 = constraints[i].b;
+            var c1 = constraints[j].a[0], c2 = constraints[j].a[1];
+            var b2 = constraints[j].b;
+            var det = a1 * c2 - a2 * c1;
+            if (Math.abs(det) &lt; 1e-9) continue;
+            var x = (b1 * c2 - b2 * a2) / det;
+            var y = (a1 * b2 - b1 * c1) / det;
+
+            // Check feasibility
+            var ok = true;
+            for (var k = 0; k &lt; n; k++) {
+                if (constraints[k].a[0]*x + constraints[k].a[1]*y
+                    &gt; constraints[k].b + 1e-9) {
+                    ok = false; break;
+                }
+            }
+            if (ok) verts.push([x, y]);
+        }
+    }
+    return verts;
+}</pre></div></div><div class="item-section"><h2>LP Solver -- MATLAB</h2><div class="item-code"><div class="item-code__label">MATLAB</div><pre>%% Solve LP using linprog
+%  min  c'*x   s.t.  A*x &lt;= b
+%
+%  Example: maximize 3*x1 + 2*x2
+%  (linprog minimizes, so negate c)
+
+c = [-3; -2];           % negate for maximization
+A = [1 0; 0 1; 1 1; 2 1];
+b = [6; 5; 8; 12];
+lb = [0; 0];            % x &gt;= 0
+
+[x_opt, fval, exitflag] = linprog(c, A, b, [], [], lb);
+
+fprintf('Optimal vertex: (%.2f, %.2f)\n', x_opt(1), x_opt(2));
+fprintf('Optimal value:  %.2f\n', -fval);  % negate back
+
+%% Vertex enumeration (2D)
+function verts = enumVertices2D(A, b)
+    n = size(A, 1);
+    verts = [];
+    for i = 1:n
+        for j = i+1:n
+            M = A([i j], :);
+            if abs(det(M)) &lt; 1e-9, continue; end
+            v = M \ b([i j]);
+            if all(A * v &lt;= b + 1e-9)
+                verts = [verts, v]; %#ok
+            end
+        end
+    end
+    verts = verts';
+    % Sort counterclockwise
+    cx = mean(verts(:,1)); cy = mean(verts(:,2));
+    angles = atan2(verts(:,2)-cy, verts(:,1)-cx);
+    [~, idx] = sort(angles);
+    verts = verts(idx, :);
+end</pre></div></div><div class="item-section"><h2>Active Constraint Detection</h2><div class="item-code"><div class="item-code__label">JavaScript</div><pre>/**
+ * Find which constraints are active (tight) at a point.
+ * @param {Array} vertex      - [x, y]
+ * @param {Array} constraints - [{ a: [a1,a2], b }]
+ * @returns {Array} indices of active constraints
+ */
+function getActiveConstraints(vertex, constraints) {
+    var active = [];
+    for (var i = 0; i &lt; constraints.length; i++) {
+        var lhs = constraints[i].a[0] * vertex[0]
+                + constraints[i].a[1] * vertex[1];
+        if (Math.abs(lhs - constraints[i].b) &lt; 1e-6) {
+            active.push(i);
+        }
+    }
+    return active;
+}</pre></div></div></div><div class="item-tab-content" id="tab-refs"><div class="item-section"><h2>Primary References</h2><ul><li><strong>Dantzig, G. B.</strong> (1947). Maximization of a linear function of variables subject to linear inequalities. <em>Activity Analysis of Production and Allocation</em>, Cowles Commission Monograph 13.</li><li><strong>Boyd, S. &amp; Vandenberghe, L.</strong> (2004). <em>Convex Optimization</em>, Chapter 4: Convex Optimization Problems (Section 4.3: Linear Programming). Cambridge University Press. Freely available at <a href="https://web.stanford.edu/~boyd/cvxbook/" style="color:var(--text-link,#58a6ff)">stanford.edu/~boyd/cvxbook</a>.</li></ul></div><div class="item-section"><h2>Additional Reading</h2><ul><li><strong>Bertsimas, D. &amp; Tsitsiklis, J. N.</strong> (1997). <em>Introduction to Linear Optimization</em>. Athena Scientific. Comprehensive treatment of LP theory, simplex, interior-point methods.</li><li><strong>Chv&aacute;tal, V.</strong> (1983). <em>Linear Programming</em>. W. H. Freeman. Elegant, accessible introduction with many examples.</li><li><strong>Nocedal, J. &amp; Wright, S. J.</strong> (2006). <em>Numerical Optimization</em>, Chapter 13: Linear Programming. Springer. Interior-point and simplex from a numerical perspective.</li></ul></div><div class="item-section"><h2>Historical Context</h2><p>George Dantzig developed the simplex method in 1947 while working for the US Air Force on planning problems. The name "linear programming" refers to planning (programming) with linear models, not computer programming. Leonid Kantorovich had independently developed similar ideas in 1939 for economic planning, for which he shared the 1975 Nobel Prize in Economics. The ellipsoid method (Khachiyan, 1979) proved LP is polynomial-time, and interior-point methods (Karmarkar, 1984) made polynomial-time LP practical.</p></div><div class="item-section"><h2>Related Items</h2><div class="item-related"><a href="#" class="item-related__link">Quadratic Programming</a> <a href="#" class="item-related__link">Duality &amp; KKT</a> <a href="#" class="item-related__link">Convex Sets</a> <a href="#" class="item-related__link">Interior-Point Methods</a></div></div></div></div><script src="../../js/shared-tabs.js"></script><script src="../../js/shared-diagram.js"></script><script src="js/data.js"></script><script>!function(){"use strict";var e=window.CoZoo.itemData,t=e.constraints,o=e.vertices,n=Math.PI/4,a=!0,i=!1;function r(){CoZoo.diagram.clear(),CoZoo.diagram.drawPolytope(o,{color:"#f0883e"});var i=[Math.cos(n),Math.sin(n)],r=e.solveLP2D(i,o),s=e.isDegenerate(i,o),d=e.getActiveConstraints(r.vertex,t);a&&CoZoo.diagram.drawConstraintLines(t,{activeIndices:d});Math.sqrt(i[0]*i[0]+i[1]*i[1]);for(var c=r.value,v=[],u=-3;u<=5;u++)v.push(c+1.5*u);CoZoo.diagram.drawIsoLines(i,v);CoZoo.diagram.drawObjectiveArrow(n,{length:2,baseX:1,baseY:1,color:"#f0883e"}),s.degenerate?CoZoo.diagram.highlightEdge(s.edge[0],s.edge[1],{color:"#e3b341"}):CoZoo.diagram.drawPoint(r.vertex[0],r.vertex[1],{color:"#f0883e",label:"x* = ("+r.vertex[0].toFixed(1)+", "+r.vertex[1].toFixed(1)+")"}),document.getElementById("status-objective").textContent="c = ("+i[0].toFixed(2)+", "+i[1].toFixed(2)+")",document.getElementById("status-vertex").textContent="("+r.vertex[0].toFixed(2)+", "+r.vertex[1].toFixed(2)+")",document.getElementById("status-value").textContent=r.value.toFixed(2);var g=document.getElementById("status-degen");s.degenerate?g.style.display="inline":g.style.display="none"}CoZoo.tabs.init({themeKey:"cozoo_theme"}),CoZoo.diagram.init("#diagram-container",e.config),r();var s=CoZoo.diagram.getSvg();if(s){function c(e){var t=CoZoo.diagram.getScales(),o=s.node().getBoundingClientRect(),n=s.node().viewBox.baseVal,a=n.width/o.width,i=n.height/o.height,r=(e.clientX-o.left)*a,d=(e.clientY-o.top)*i;return{x:t.x.invert(r),y:t.y.invert(d)}}s.on("mousedown",function(e){var t=c(e),o=1+2*Math.cos(n),a=1+2*Math.sin(n);Math.sqrt((t.x-o)*(t.x-o)+(t.y-a)*(t.y-a))<.8&&(i=!0,e.preventDefault(),e.stopPropagation())}),s.on("mousemove",function(e){if(i){e.preventDefault();var t=c(e);n=Math.atan2(t.y-1,t.x-1),r()}}),s.on("mouseup",function(){i=!1}),s.on("mouseleave",function(){i=!1}),s.on("touchstart",function(e){var t=c(e.touches[0]),o=1+2*Math.cos(n),a=1+2*Math.sin(n);Math.sqrt((t.x-o)*(t.x-o)+(t.y-a)*(t.y-a))<1.2&&(i=!0,e.preventDefault())}),s.on("touchmove",function(e){if(i){e.preventDefault();var t=c(e.touches[0]);n=Math.atan2(t.y-1,t.x-1),r()}}),s.on("touchend",function(){i=!1})}var d=document.getElementById("btn-show-constraints");d.addEventListener("click",function(){(a=!a)?d.classList.add("item-diagram__btn--active"):d.classList.remove("item-diagram__btn--active"),r()}),document.getElementById("btn-reset-view").addEventListener("click",function(){n=Math.PI/4,CoZoo.diagram.resetZoom(),r()})}()</script></body></html>
